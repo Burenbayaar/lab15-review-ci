@@ -36,4 +36,26 @@ class CalculatorTest {
     // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
     //   - divide(10, 2) == 5
     //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+
+    @Test
+    void multiplyBasic() {
+        assertEquals(12, calc.multiply(4, 3));
+    }
+
+    @Test
+    void multiplyZero() {
+        assertEquals(0, calc.multiply(5, 0));
+    }
+
+    @Test
+    void divideBasic() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    void divideByZero() {
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> calc.divide(10, 0));
+    }
 }
